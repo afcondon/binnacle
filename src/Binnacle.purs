@@ -114,7 +114,7 @@ connect cfg = do
   --
   -- The transport now re-dials, so this is not what makes it survivable; it is
   -- what stops the drop happening at all, which matters because a reconnect has
-  -- a window in it and the frame you lose is the one you pressed PANIC for.
+  -- a window in it and the frame you lose is the one you pressed Hush for.
   --
   -- `state` is the frame to send: read-only, already in the verb table, and it
   -- costs the BEAM one ETS read. Every 10 minutes against a 30-minute timeout

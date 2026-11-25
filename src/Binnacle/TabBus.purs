@@ -11,7 +11,7 @@
 -- | - A machine's page announces its state (`State`) whenever it changes and on
 -- |   every tick of its shell, so a dashboard that stops hearing from a machine
 -- |   knows its tab has closed.
--- | - The dashboard sends commands: play or stop one machine, Panic, and
+-- | - The dashboard sends commands: play or stop one machine, Hush, and
 -- |   `Hello`, which asks every page to announce itself now.
 -- |
 -- | - A mark is made rig-wide: the marking page says `Marked`, and every
@@ -63,7 +63,7 @@ data Msg
   = State MachineState
   | Play String
   | Stop String
-  | Panic
+  | Hush
   | Hello
   -- | A machine's page is closing. Silence is not enough to tell: a browser
   -- | slows a background tab's timers to once a minute, so a quiet tab is
@@ -121,7 +121,7 @@ encode = writeJSON <<< case _ of
   State s -> wire "state" (Just s.machine) s.alias s.edited s.playing
   Play m -> wire "play" (Just m) Nothing false false
   Stop m -> wire "stop" (Just m) Nothing false false
-  Panic -> wire "panic" Nothing Nothing false false
+  Hush -> wire "hush" Nothing Nothing false false
   Hello -> wire "hello" Nothing Nothing false false
   Bye m -> wire "bye" (Just m) Nothing false false
   Marked m -> (wire "marked" Nothing Nothing false false) { at = toNullable (Just m.at), by = toNullable (Just m.by) }
@@ -139,7 +139,9 @@ decode text = do
     "state", Just m -> Just (State { machine: m, alias: w.alias, edited: fromMaybe false w.edited, playing: fromMaybe false w.playing })
     "play", Just m -> Just (Play m)
     "stop", Just m -> Just (Stop m)
-    "panic", _ -> Just Panic
+    "hush", _ -> Just Hush
+    -- what it was called until 2026-11-16, from a tab opened before then
+    "panic", _ -> Just Hush
     "hello", _ -> Just Hello
     "bye", Just m -> Just (Bye m)
     "marked", _ -> do

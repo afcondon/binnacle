@@ -10,7 +10,7 @@
 // untouched for 30 minutes gets hung up on. Before this, `onClose` was
 // `pure unit` and `send` silently dropped anything written to a closed socket, so
 // the whole UI went on looking alive while controlling nothing: leave the rig for
-// an hour, come back, and even PANIC did nothing. Same story every morning after
+// an hour, come back, and even Hush (then called Panic) did nothing. Same story every morning after
 // an overnight, and after every BEAM restart.
 //
 // Reconnecting here rather than in Binnacle.purs is deliberate: `Binnacle.socket`
