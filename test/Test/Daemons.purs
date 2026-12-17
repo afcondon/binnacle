@@ -200,8 +200,8 @@ failures =
     <> pinned "cv" (encodeToEs9 <$> Array.head (map _.message es9Packets)) cvCanonicalHex
     <> wire "diaphus" encodeToDiaphus toDiaphusKinds diaphusPackets diaphusRefused diaphusTolerated diaphusOther
     <> wire "es9" encodeToEs9 toEs9Kinds es9Packets es9Refused es9Tolerated es9Other
-    <> covered "diaphus" (map _.name toDiaphusKinds) (map (_.message >>> encodeToDiaphus) diaphusPackets)
-    <> covered "es9" (map _.name toEs9Kinds) (map (_.message >>> encodeToEs9) es9Packets)
+    <> covered "diaphus" (map Osc.kindName toDiaphusKinds) (map (_.message >>> encodeToDiaphus) diaphusPackets)
+    <> covered "es9" (map Osc.kindName toEs9Kinds) (map (_.message >>> encodeToEs9) es9Packets)
   where
   pinned label encoded expected = case encoded of
     Just (Right bytes) | hex bytes == expected -> []
@@ -297,7 +297,7 @@ vectors version declaration encode values kinds packets refused tolerated other 
   [ Tuple version (Json.fromNumber 1.0)
   , text "declaration" declaration
   , text "generatedBy" "Test.Daemons in binnacle; do not edit by hand, run `make vectors`"
-  , Tuple "messages" $ Json.fromArray $ kinds <#> \kind -> object [ text "address" kind.name, text "tags" kind.tags ]
+  , Tuple "messages" $ Json.fromArray $ kinds <#> \kind -> object [ text "address" (Osc.kindName kind), text "tags" (Osc.kindTags kind) ]
   , Tuple "packets" $ Json.fromArray $ packets <#> \testCase ->
       let
         bytes = fromMaybe [] (rightOf (encode testCase.message))

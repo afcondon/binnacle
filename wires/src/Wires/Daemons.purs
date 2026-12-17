@@ -360,7 +360,7 @@ toEs9Mechanical =
 
 -- | A row with the type tags beside the address.
 tagged :: forall sum. Osc.Kind sum -> String
-tagged kind = "| `" <> kind.name <> "` | `," <> kind.tags <> "` " <> dropName kind.row
+tagged kind = "| `" <> Osc.kindName kind <> "` | `," <> Osc.kindTags kind <> "` " <> dropName (Osc.kindRow kind)
   where
   -- A kind's row begins "| `address` "; the rest is its fields and meaning.
   dropName row = Document.afterFirstCell row
