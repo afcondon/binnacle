@@ -42,5 +42,4 @@ workspace:
     helm:
       path: ../../helm
     # Wire descriptions, for the conformance references under test/ only.
-    hawser:
-      path: ../../../purescript-hylograph-libs/purescript-hawser
+    hawser: "0.1.1"
