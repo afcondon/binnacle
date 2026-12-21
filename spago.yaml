@@ -36,10 +36,8 @@ package:
       - tuples
 workspace:
   packageSet:
-    registry: 77.13.1
+    registry: 87.4.0
   extraPackages:
     # The one Web MIDI FFI (music/helm).
     helm:
       path: ../../helm
-    # Wire descriptions, for the conformance references under test/ only.
-    hawser: "0.1.1"
