@@ -36,7 +36,7 @@ package:
       - tuples
 workspace:
   packageSet:
-    registry: 88.0.0
+    registry: 88.0.1
   extraPackages:
     # The one Web MIDI FFI (music/helm).
     helm:
